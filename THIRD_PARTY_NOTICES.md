@@ -5,9 +5,9 @@
 Antigravity 界面汉化基于 Antigravity-Chinese-Localization，感谢 aabbWei 与 antigravity-cn-community 贡献者。
 
 - **上游仓库**：<https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization>
-- **采用版本**：Release `v2.34.0`（2026-11-21 发布；以下登记采用组件及 SHA-256 哈希）
+- **采用版本**：基线 Release `v2.34.0`（2026-11-21 发布），已增量同步至 `v2.38.0`（2026-12-04 发布）
 - **采用组件与 SHA-256**：
-  - `toolkit/src/dictionary.js`（4,444 条界面词典与 122 条核心词表 `coreWords`，SHA-256：`076829a201ccfd6c59217e6a2ba2fd60ef59350337212d3f1ece8f9ecfa038a0`）
+  - `toolkit/src/dictionary.js`（`v2.34.0` 基线 SHA-256：`076829a201ccfd6c59217e6a2ba2fd60ef59350337212d3f1ece8f9ecfa038a0`；已增量合并 `v2.38.0` 词典至 7,500+ 界面词条与 122 条核心词表 `coreWords`）
   - `toolkit/src/dom-translator.js`（DOM 物理隔离规则 `shouldSkipNode`、Issue #68 权限审批动态规则、Orchestrator / `Extra High` 修复、Side Question、分屏与 `v2.34.0` 动态正则，SHA-256：`85baa2f5f879d1e602080cfa29bfe1415cbd76183976a0ff8acd7bced86c9f86`）
   - `toolkit/LICENSE`（SHA-256：`e4fc6effec01f02f85f758ee2adb89e6a34e660e09d83a30f76371e76b788c39`）
 
