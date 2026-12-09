@@ -10,6 +10,7 @@ const vm = require('vm');
 
 const ROOT_DIR = __dirname;
 const { createI18nEngine } = require('./i18n/i18n-runtime');
+const { compareVersions } = require('./meter-core');
 
 function makeMockDom() {
   const mkNode = (nodeType, tagName, opts = {}) => {
@@ -89,7 +90,7 @@ test('v2.38.0 词典同步完整性与 Swarm 面板词条检查', () => {
   assert.equal(rootRtRaw, srcRtRaw);
 
   const dict = JSON.parse(rootDictRaw);
-  assert.equal(dict.meta.upstreamReleaseVersion, '2.38.0');
+  assert.ok(compareVersions(dict.meta.upstreamReleaseVersion, '2.38.0') >= 0, 'dictionary version should be >= 2.38.0');
 
   const engine = createI18nEngine(dict);
   const v238Keys = [
