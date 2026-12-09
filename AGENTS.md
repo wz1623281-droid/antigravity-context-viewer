@@ -1,52 +1,19 @@
-# Development and installation
+# 开发、安装与交互规范
 
-## Source changes
+## 一、源码与构建约束
+- 修改 `src/renderer/` 后必跑 `npm run build:renderer`，生成的 `meter-renderer.js` 随变更一并提交；改后运行 `npm test`（测试使用临时目录）。
+- 本地日志、安装清单、备份与抓包严禁入库；运行依赖 Node.js 内置模块与自带 ASAR 引擎，无需 `npm install`。
+- UI 汉化改 `src/renderer/template.html` 与渲染 JS，保持 DOM ID、选择器、事件绑定与数据结构完整；构建并测试后再安装。
 
-- Edit renderer code in `src/renderer/`, then run `npm run build:renderer`.
-  `meter-renderer.js` is the generated bundle; include it with renderer changes.
-- Run `npm test` after source changes. Tests use temporary directories for settings and usage data.
-- Keep local transcripts, installation manifests, backups and capture output outside the repository.
-- The runtime uses Node.js built-ins and the bundled ASAR engine. No `npm install` is needed.
+## 二、安装与热注入（仅用户要求时执行）
+- 需 Node.js ≥ 22.4（Python 可选）：`node cli.js check | install | status | live | restore`（自定义路径传 `--path "<path-to-app.asar>"`）。
+- 分别核查 `status` 中的 `asarPatched` 与 `liveWindow.active`（磁盘补丁不代表当前运行窗口已加载）。
+- CDP 热注入时保持 Antigravity 运行，**严禁在会话内终止宿主进程**；若 ASAR 锁文件，报错请用户关闭客户端后重试。
 
-## Installation
+## 三、发布版本 99 进位规则
+- 正式版从 `1.0.0`（tag `v1.0.0`）起第三位整数递增，满 `99` 进第二位：`1.0.99 -> 1.1.0`（见 `meter-core.js` `getNextReleaseVersion`；`parseSemver`/`compareVersions` 兼容历史 `0.x` 与预发布标签）。
 
-Use Node.js 22.4 or later. Python is optional for attachment analysis.
-Run installation commands only when installation or updating the local client is requested.
-
-```sh
-node cli.js check
-node cli.js install
-node cli.js status
-```
-
-Pass `--path "<path-to-app.asar>"` for a custom installation.
-The installer records backup paths and checksums in the local state directory.
-Check `asarPatched` and `liveWindow.active` in the status output separately:
-a disk patch does not by itself confirm that the running window loaded it.
-
-Keep Antigravity running when using CDP hot injection. Do not terminate the host
-from an agent session inside Antigravity. If the archive is locked, report the
-write failure and let the user close the client before retrying.
-
-Other commands:
-
-- `node cli.js live`: inject into the running window without patching the archive.
-- `node cli.js restore`: restore the recorded backup.
-
-## Release versioning
-
-- Official releases starting from `1.0.0` (tag `v1.0.0`) increment the third segment as an integer and carry into the second segment after `99`:
-  `1.0.0` -> `1.0.1` -> ... -> `1.0.9` -> `1.0.10` -> ... -> `1.0.99` -> `1.1.0`.
-- This 99-carry rule applies to release version bumps (`getNextReleaseVersion` in `meter-core.js`). Client version parsing (`parseSemver` / `compareVersions`) accepts any valid standard SemVer including historical `0.x` releases and prerelease tags.
-
-## UI translation
-
-Translate visible text in `src/renderer/template.html` and the renderer JavaScript
-modules. Keep DOM IDs, selectors, event handlers and data structures intact.
-Build the renderer and run tests before installing the translated version.
-
-## Agent interaction guidelines
-
-- **Do not modify code unprompted**: The user edits code exclusively in their IDE. Do not edit files, refactor, or run build/install commands unless explicitly requested.
-- **Context-aware fast answers**: When a question involves project features or code logic, quickly read the relevant source code in the context to verify facts, then answer concisely in plain, direct language (白话). Avoid unnecessary deep searches or lengthy test runs.
-- **Pure conversational questions**: If a question does not involve code or project internals, answer immediately without inspecting files or running shell commands.
+## 四、AI 交互硬红线
+- **严禁未经要求改码/构建/安装**：用户只在 IDE 改码，除非明确要求，禁编辑文件、重构或跑构建安装命令。
+- **快查白话简答**：涉及功能或代码逻辑时快速核查相关源码后用简短白话直答，避免深搜与冗长跑测。
+- **纯对话零工具**：不涉及代码或内部实现的问题直接回答，不读文件不跑命令。
